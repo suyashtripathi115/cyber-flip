@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cyber Flip — Memory Card Arena</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ==================== 1. SETUP & LOBBY SCREEN ==================== -->
+  <main id="setupScreen" class="screen active">
+    <div class="container">
+      <header class="hero">
+        <span class="badge">HTML5 • CSS3 • JAVASCRIPT</span>
+        <h1>CYBER<span>FLIP</span></h1>
+        <p class="subtitle">Test your focus • Match pairs fast • Build combo streaks</p>
+      </header>
+
+      <div class="lobby-grid">
+        <!-- Match Setup Form with Input Validation -->
+        <section class="card form-card">
+          <h2>Player Setup</h2>
+          <form id="setupForm" novalidate>
+            <div class="form-group">
+              <label for="playerName">Player Name <span class="req">*</span></label>
+              <input type="text" id="playerName" placeholder="e.g. Alex_07" maxlength="15" autocomplete="off" />
+              <small class="error-msg" id="nameError"></small>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="difficultySelect">Grid Size <span class="req">*</span></label>
+                <select id="difficultySelect">
+                  <option value="">-- Choose Grid --</option>
+                  <option value="easy" selected>Easy (4 × 3 — 6 Pairs)</option>
+                  <option value="medium">Medium (4 × 4 — 8 Pairs)</option>
+                  <option value="hard">Hard (6 × 4 — 12 Pairs)</option>
+                </select>
+                <small class="error-msg" id="diffError"></small>
+              </div>
+
+              <div class="form-group">
+                <label for="themeSelect">Card Theme <span class="req">*</span></label>
+                <select id="themeSelect">
+                  <option value="tech" selected>Tech &amp; Cyber</option>
+                  <option value="gaming">Gaming Icons</option>
+                  <option value="space">Space &amp; Sci-Fi</option>
+                </select>
+                <small class="error-msg" id="themeError"></small>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="timeLimitInput">Time Limit in Seconds (30 – 180) <span class="req">*</span></label>
+              <input type="number" id="timeLimitInput" value="75" min="30" max="180" step="1" />
+              <small class="error-msg" id="timeError"></small>
+            </div>
+
+            <button type="submit" class="btn-primary">START ARENA</button>
+          </form>
+        </section>
+
+        <!-- Persistent Top-5 Leaderboard -->
+        <section class="card board-card">
+          <div class="card-head">
+            <h2>Top 5 Leaderboard</h2>
+            <button type="button" id="clearBoardBtn" class="btn-mini">Reset</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Player</th>
+                  <th>Grid</th>
+                  <th>Score</th>
+                  <th>Time</th>
+                </tr>
+              </thead>
+              <tbody id="leaderboardBody">
+                <tr>
+                  <td colspan="5" class="empty-cell">No scores yet. Play your first match!</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="tip-box">
+            <strong>Scoring Tip:</strong> Consecutive matches trigger a <strong>Combo Multiplier</strong> (+100 × streak) plus leftover time bonus!
+          </p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== 2. GAMEPLAY SCREEN ==================== -->
+  <section id="gameScreen" class="screen">
+    <div class="game-wrap">
+      <header class="hud">
+        <div class="hud-player">
+          <strong id="hudName">PLAYER</strong>
+          <span id="hudMode" class="pill">4×3</span>
+        </div>
+
+        <div class="hud-stats">
+          <div class="stat-box"><span>SCORE</span><strong id="hudScore">0</strong></div>
+          <div class="stat-box streak"><span>STREAK</span><strong id="hudStreak">0×</strong></div>
+          <div class="stat-box"><span>MOVES</span><strong id="hudMoves">0</strong></div>
+          <div class="stat-box timer" id="timerBox"><span>TIME</span><strong id="hudTimer">01:15</strong></div>
+        </div>
+
+        <div class="hud-actions">
+          <button type="button" id="muteBtn" class="btn-hud">SFX: ON</button>
+          <button type="button" id="restartBtn" class="btn-hud">RESTART</button>
+          <button type="button" id="lobbyBtn" class="btn-hud">LOBBY</button>
+        </div>
+      </header>
+
+      <div id="statusToast" class="status-toast">Match all pairs before time runs out!</div>
+
+      <!-- Dynamic 3D Flip Card Grid -->
+      <div id="cardGrid" class="card-grid"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. RESULT MODAL ==================== -->
+  <div id="resultModal" class="modal hidden">
+    <div class="modal-card">
+      <span id="resultTag" class="badge">ARENA CLEARED</span>
+      <h2 id="resultTitle">VICTORY!</h2>
+      <div id="starRating" class="stars">★★★</div>
+      <p id="resultMsg" class="modal-sub">Sharp memory and fast reflexes!</p>
+
+      <div class="result-grid">
+        <div class="res-item"><span>Final Score</span><strong id="resScore">0</strong></div>
+        <div class="res-item"><span>Moves Used</span><strong id="resMoves">0</strong></div>
+        <div class="res-item"><span>Time Taken</span><strong id="resTime">00:00</strong></div>
+        <div class="res-item"><span>Best Streak</span><strong id="resStreak">0×</strong></div>
+      </div>
+
+      <div class="modal-btns">
+        <button type="button" id="playAgainBtn" class="btn-primary">PLAY AGAIN</button>
+        <button type="button" id="backLobbyBtn" class="btn-secondary">BACK TO LOBBY</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
